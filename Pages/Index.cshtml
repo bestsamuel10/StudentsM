@@ -1,0 +1,59 @@
+﻿@page
+@model StudentManageProtoType.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-hero">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+            <h1 class="h3 mb-2 fw-bold">Student task management — simple and reliable</h1>
+            <p class="muted mb-3">Create assignments, set due dates and track completion. Designed to be fast, responsive and easy to use.</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" asp-page="/Tasks/Index">My Tasks</a>
+                <a class="btn btn-outline-secondary" asp-page="/Tasks/Create">Create Task</a>
+                @if (!User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <a class="btn btn-outline-primary" asp-page="/Account/Register">Register</a>
+                    <a class="btn btn-link" asp-page="/Account/Login">Sign in</a>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="app-card">
+                <h6 class="mb-2">Quick preview</h6>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">No active tasks — create one now</li>
+                    <li class="list-group-item">Due soon: Math homework <span class="badge bg-secondary float-end">Open</span></li>
+                    <li class="list-group-item">Completed: Quiz 1 <span class="badge bg-success float-end">Done</span></li>
+                </ul>
+                <div class="mt-3">
+                    <a class="btn btn-sm btn-outline-primary" asp-page="/Tasks/Index">View all</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="row g-4">
+    <div class="col-md-4">
+        <div class="app-card">
+            <h5 class="mb-1">Organize</h5>
+            <p class="muted mb-0">Filter and sort tasks by due date and status.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="app-card">
+            <h5 class="mb-1">Collaborate</h5>
+            <p class="muted mb-0">Share tasks with students and colleagues.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="app-card">
+            <h5 class="mb-1">Manage</h5>
+            <p class="muted mb-0">Admin-only controls for users and roles.</p>
+        </div>
+    </div>
+</section>

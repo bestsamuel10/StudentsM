@@ -1,0 +1,58 @@
+@page
+@model StudentManageProtoType.Pages.Tasks.IndexModel
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<div class="container py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">My Tasks</h4>
+        <div>
+            <a class="btn btn-outline-primary me-2" asp-page="/Tasks/Create">New Task</a>
+            <a class="btn btn-secondary" asp-page="/Index">Home</a>
+        </div>
+    </div>
+
+    @if (Model.Tasks == null || !Model.Tasks.Any())
+    {
+        <div class="alert alert-info">No tasks found. <a asp-page="/Tasks/Create">Create one</a>.</div>
+    }
+    else
+    {
+        <div class="table-responsive app-card p-0">
+            <table class="table mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Due</th>
+                        <th>Description</th>
+                        <th style="width:120px">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Tasks)
+                    {
+                        <tr>
+                            <td>@t.Title</td>
+                            <td>@(t.DueDate?.ToLocalTime().ToString("yyyy-MM-dd") ?? "—")</td>
+                            <td class="text-truncate-2" style="max-width:300px;">@t.Description</td>
+                            <td>
+                                @if (t.IsCompleted)
+                                {
+                                    <span class="badge bg-success">Completed</span>
+                                }
+                                else
+                                {
+                                    <form method="post" asp-page-handler="MarkDone" class="d-inline">
+                                        <input type="hidden" name="id" value="@t.Id" />
+                                        <button class="btn btn-sm btn-outline-success">Mark done</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

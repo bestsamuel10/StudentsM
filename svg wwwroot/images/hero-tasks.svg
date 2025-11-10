@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Tasks illustration</title>
+  <desc id="desc">Placeholder hero illustration for StudentManage tasks</desc>
+  <rect width="100%" height="100%" fill="#f3f4f6" />
+  <g transform="translate(40,50)" fill="none" stroke="#e5e7eb" stroke-width="2">
+    <rect x="0" y="0" width="360" height="280" rx="12" fill="#fff" stroke="#e6edf9" />
+    <rect x="400" y="0" width="360" height="200" rx="12" fill="#fff" stroke="#e6edf9" />
+    <rect x="400" y="220" width="200" height="120" rx="10" fill="#fff" stroke="#e6edf9" />
+  </g>
+
+  <g transform="translate(80,90)" fill="#0f172a" font-family="Arial, Helvetica, sans-serif">
+    <text x="0" y="24" font-size="20" font-weight="700" fill="#0f172a">Manage tasks</text>
+    <text x="0" y="54" font-size="14" fill="#6b7280">Create, track and complete student tasks.</text>
+
+    <g transform="translate(0,80)" fill="#111827">
+      <rect x="0" y="0" width="280" height="36" rx="6" fill="#eef2ff" />
+      <text x="16" y="24" font-size="14" fill="#3730a3">Finish math assignment</text>
+
+      <rect x="0" y="56" width="220" height="36" rx="6" fill="#f1f5f9" />
+      <text x="16" y="80" font-size="14" fill="#334155">Read chapter 4</text>
+    </g>
+  </g>
+
+  <g transform="translate(480,120)">
+    <circle cx="80" cy="60" r="48" fill="#eef2ff" />
+    <path d="M60 60 l12 12 l28 -28" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+</svg>
